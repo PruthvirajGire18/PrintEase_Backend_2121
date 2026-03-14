@@ -20,6 +20,7 @@ const orderSchema = new mongoose.Schema({
     default: 'pending' 
   },
   paymentId: String, // Razorpay payment ID
+  razorpayOrderId: String,
   orderStatus: { 
     type: String, 
     enum: ['pending', 'processing', 'ready', 'delivered'], 

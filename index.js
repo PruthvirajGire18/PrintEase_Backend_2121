@@ -11,6 +11,7 @@ const jwt = require("jsonwebtoken");
 const User = require("./models/User");
 const Order = require("./models/Order");
 const adminRoutes = require("./routes/admin");
+const paymentRoutes = require("./routes/payments");
 const uploadRoutes = require("./routes/upload");
 const trackRoutes = require("./routes/track");
 const { authMiddleware } = require("./middlewares/authMiddleware");
@@ -24,6 +25,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use("/api/admin", adminRoutes);
+app.use("/api/payments", paymentRoutes);
 app.use("/api", uploadRoutes);
 
 app.use("/api/track", trackRoutes);
